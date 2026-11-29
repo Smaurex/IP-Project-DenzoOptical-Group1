@@ -92,6 +92,7 @@ async function googleLogin(req, res, next) {
     if (!clientId) return res.status(503).json({ error: 'Google sign-in is not configured' });
 
     const { credential } = req.body ?? {};
+    console.log('[google] 1/3 request received, credential length:', typeof credential === 'string' ? credential.length : 'missing');
     if (typeof credential !== 'string' || !credential) {
       return res.status(400).json({ error: 'Google credential is required' });
     }
@@ -107,7 +108,7 @@ async function googleLogin(req, res, next) {
     if (!payload?.sub || !payload.email || payload.email_verified !== true) {
       return res.status(401).json({ error: 'Google sign-in failed' });
     }
-
+    console.log('[google] 2/3 token verified for', payload.email);
     const sub = payload.sub;
     const email = payload.email.trim().toLowerCase();
     if (email.length > 100) return res.status(400).json({ error: 'Email is too long' });
@@ -158,7 +159,7 @@ async function googleLogin(req, res, next) {
         }
       }
     }
-
+    console.log('[google] 3/3 database step done, userID', user.userID, 'isNewUser', isNewUser);
     // 3) Same session as a normal login.
     const token = issueToken(user);
     setTokenCookie(res, token);
