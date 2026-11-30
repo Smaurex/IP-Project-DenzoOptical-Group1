@@ -415,7 +415,7 @@ async function bindPage() {
   if (page === 'profile') { loadProfile(); bindProfileImage(); }
   if (page === 'change-item') document.querySelector('#item-edit-img-form')?.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(); body.append('image', event.currentTarget.querySelector('input[type=file]').files[0]); try { await apiRequest(`/items/${new URLSearchParams(window.location.search).get('id')}/image`, { method: 'PATCH', body }); window.location.href = '/pages/doctor/index.html'; } catch (error) { setPageError(error); } });
   const addForm = document.querySelector('[data-add-item]');
-  if (addForm) addForm.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(addForm); body.set('image', body.get('item-image')); try { await apiRequest('/items', { method: 'POST', body }); window.location.reload(); } catch (error) { setPageError(error); } });
+  if (addForm) addForm.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(addForm); try { await apiRequest('/items', { method: 'POST', body }); window.location.reload(); } catch (error) { setPageError(error); } });
   const announcementForm = document.querySelector('[data-announcement-form]');
   if (announcementForm) announcementForm.addEventListener('submit', async (event) => { event.preventDefault(); try { await apiRequest('/announcements', { method: 'POST', body: { message: announcementForm.message.value } }); announcementForm.reset(); loadAnnouncements(); } catch (error) { setPageError(error); } });
 }
