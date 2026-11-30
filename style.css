@@ -1287,8 +1287,7 @@ span.error {
   font-size: 1rem;
   font-family: inherit;
 }
-#doctor-cred-form,
-#clinic-address-form {
+.addressAndCreds-container form {
   display: inline-block;
   vertical-align: top;
   width: 45%;
