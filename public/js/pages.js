@@ -93,7 +93,7 @@ async function loadProfile() {
 function bindProfileImage() {
   const form = document.querySelector('#pfp-img-form');
   if (!form) return;
-  form.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(); body.append('image', form.querySelector('input[type=file]').files[0]); try { const data = await apiRequest('/profile/image', { method: 'PATCH', body }); document.querySelector('#pfp_img').src = `/profile_pics/${encodeURIComponent(data.profile_pic_id)}`; } catch (error) { setPageError(error); } });
+  form.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(); body.append('image', form.querySelector('input[type=file]').files[0]); try { await apiRequest('/profile/image', { method: 'PATCH', body }); window.location.href = '/pages/profile/index.html'; } catch (error) { setPageError(error); } });
 }
 
 let cachedAccounts = [];
@@ -412,7 +412,8 @@ async function bindPage() {
   if (page === 'about') loadAbout(true);
   bindContactForm();
   if (page === 'about-editor') { loadAbout(false); bindDoctorAbout(); }
-  if (page === 'profile') { loadProfile(); bindProfileImage(); }
+  if (page === 'profile') loadProfile();
+  if (page === 'profile-picture') bindProfileImage();
   if (page === 'change-item') document.querySelector('#item-edit-img-form')?.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(); body.append('image', event.currentTarget.querySelector('input[type=file]').files[0]); try { await apiRequest(`/items/${new URLSearchParams(window.location.search).get('id')}/image`, { method: 'PATCH', body }); window.location.href = '/pages/doctor/index.html'; } catch (error) { setPageError(error); } });
   const addForm = document.querySelector('[data-add-item]');
   if (addForm) addForm.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(addForm); body.set('image', body.get('item-image')); try { await apiRequest('/items', { method: 'POST', body }); window.location.reload(); } catch (error) { setPageError(error); } });
