@@ -413,7 +413,17 @@ async function bindPage() {
   bindContactForm();
   if (page === 'about-editor') { loadAbout(false); bindDoctorAbout(); }
   if (page === 'profile') { loadProfile(); bindProfileImage(); }
-  if (page === 'change-item') document.querySelector('#item-edit-img-form')?.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(); body.append('image', event.currentTarget.querySelector('input[type=file]').files[0]); try { await apiRequest(`/items/${new URLSearchParams(window.location.search).get('id')}/image`, { method: 'PATCH', body }); window.location.href = '/pages/doctor/index.html'; } catch (error) { setPageError(error); } });
+  if (page === 'change-item') document.querySelector('#item-edit-img-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const itemID = new URLSearchParams(window.location.search).get('id');
+    const form = event.currentTarget;
+    const file = form.querySelector('input[type=file]').files[0];
+    if (!itemID) return setPageError(new Error('Item ID is required'));
+    if (!file) return setPageError(new Error('Select an image'));
+    const body = new FormData(form);
+    body.set('image', file);
+    try { await apiRequest(`/items/${encodeURIComponent(itemID)}/image`, { method: 'PATCH', body }); window.location.href = '/pages/doctor/index.html'; } catch (error) { setPageError(error); }
+  });
   const addForm = document.querySelector('[data-add-item]');
   if (addForm) addForm.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(addForm); try { await apiRequest('/items', { method: 'POST', body }); window.location.reload(); } catch (error) { setPageError(error); } });
   const announcementForm = document.querySelector('[data-announcement-form]');
