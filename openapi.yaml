@@ -53,6 +53,61 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/LoginResponse' }
         '401': { description: Incorrect login information }
+  /api/auth/google/config:
+    get:
+      tags: [Authentication]
+      summary: Get the Google sign-in client ID
+      responses:
+        '200':
+          description: Google sign-in is configured
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [clientId]
+                properties:
+                  clientId: { type: string }
+        '503': { description: Google sign-in is not configured }
+  /api/auth/google:
+    post:
+      tags: [Authentication]
+      summary: Sign up or log in with Google
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [credential]
+              properties:
+                credential: { type: string }
+      responses:
+        '200':
+          description: Signed in; sets the denzo_token cookie
+          headers:
+            Set-Cookie:
+              description: HttpOnly denzo_token authentication cookie
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, user, isNewUser]
+                properties:
+                  token: { type: string }
+                  user:
+                    type: object
+                    properties:
+                      userID: { type: integer }
+                      username: { type: string }
+                      email: { type: string, format: email }
+                      role: { type: string }
+                  isNewUser: { type: boolean }
+        '400': { description: Missing credential }
+        '401': { description: Google sign-in failed }
+        '403': { description: Staff accounts must log in with email and password }
+        '409': { description: Email is linked to a different Google account }
+        '503': { description: Google sign-in is not configured }
   /api/auth/logout:
     post:
       tags: [Authentication]
