@@ -13,7 +13,12 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 const app = express();
 const rootDir = path.resolve(__dirname, '..');
 
-app.use(helmet({ contentSecurityPolicy: false }));
+// same-origin-allow-popups lets the Google sign-in popup talk back to the page
+// (helmet's default "same-origin" leaves the popup blank).
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());

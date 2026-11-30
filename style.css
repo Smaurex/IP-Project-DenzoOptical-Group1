@@ -2002,6 +2002,31 @@ span.error {
   }
 }
 
+/* Google sign-in (sign-up and log-in pages) */
+.google-signin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.google-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.google-divider::before,
+.google-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ccc;
+}
+
 /* Account Management (Doctor) */
 .accounts-management-container {
   width: 95%;
@@ -2228,6 +2253,5 @@ span.error {
   color: #777;
   font-style: italic;
 }
-
 
 
