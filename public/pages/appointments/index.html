@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments &amp; Google Calendar - Denzo Optical</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://kit.fontawesome.com/ef8f49099c.js" crossorigin="anonymous"></script>
+</head>
+<body data-page="appointments">
+  <main class="centerbody">
+    <section class="appointments-page-container">
+      <div class="accounts-header">
+        <div>
+          <h2><i class="fa-regular fa-calendar-check"></i> Eye Clinic Appointments</h2>
+          <p class="accounts-subtitle">Schedule an optical consultation or eye checkup and sync events with Google Calendar.</p>
+        </div>
+        <div class="gcal-status-pill" data-gcal-status>
+          <i class="fa-brands fa-google"></i> <span>Checking Google Calendar API...</span>
+        </div>
+      </div>
+
+      <p data-api-error class="error"></p>
+      <p data-api-success class="accounts-success"></p>
+
+      <div class="appointments-layout">
+        <div class="appointment-form-card">
+          <h3>Book an Appointment</h3>
+          <form id="book-appointment-form" class="appointment-booking-form">
+            <div class="input-control">
+              <label for="serviceType">Optical Service</label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="Comprehensive Eye Exam">Comprehensive Eye Exam</option>
+                <option value="Frame & Lens Fitting">Frame &amp; Lens Fitting</option>
+                <option value="Contact Lens Consultation">Contact Lens Consultation</option>
+                <option value="Follow-up Checkup">Follow-up Checkup</option>
+                <option value="Prescription Verification">Prescription Verification</option>
+              </select>
+            </div>
+
+            <div class="input-control">
+              <label for="appointmentDate">Preferred Date</label>
+              <input type="date" id="appointmentDate" name="appointmentDate" required>
+            </div>
+
+            <div class="input-control">
+              <label for="appointmentTime">Time Slot (Manila Time)</label>
+              <select id="appointmentTime" name="appointmentTime" required>
+                <option value="09:00">09:00 AM - 09:45 AM</option>
+                <option value="10:00">10:00 AM - 10:45 AM</option>
+                <option value="11:00">11:00 AM - 11:45 AM</option>
+                <option value="13:00">01:00 PM - 01:45 PM</option>
+                <option value="14:00">02:00 PM - 02:45 PM</option>
+                <option value="15:00">03:00 PM - 03:45 PM</option>
+                <option value="16:00">04:00 PM - 04:45 PM</option>
+              </select>
+            </div>
+
+            <div class="input-control">
+              <label for="appointmentNotes">Notes / Eye Concerns (Optional)</label>
+              <textarea id="appointmentNotes" name="notes" rows="3" placeholder="E.g. Blurred vision, frame inquiry, prescription update..."></textarea>
+            </div>
+
+            <button type="submit" class="btn">
+              <i class="fa-regular fa-calendar-plus"></i> Book &amp; Sync with Google Calendar
+            </button>
+          </form>
+        </div>
+
+        <div class="appointments-list-card">
+          <div class="appointments-list-header">
+            <h3 data-appointments-heading>Scheduled Appointments</h3>
+            <div class="accounts-filters">
+              <select id="appointment-status-filter" aria-label="Filter appointments by status">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="accounts-table-wrapper">
+            <table class="accounts-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Patient</th>
+                  <th>Service &amp; Notes</th>
+                  <th>Status</th>
+                  <th>Google Calendar &amp; Actions</th>
+                </tr>
+              </thead>
+              <tbody data-appointments-list>
+                <tr><td colspan="5" class="centerText">Loading appointments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/site.js"></script>
+  <script src="/js/pages.js"></script>
+</body>
+</html>

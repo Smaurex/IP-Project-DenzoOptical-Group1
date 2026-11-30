@@ -12,6 +12,7 @@ tags:
   - name: Content
   - name: Profile
   - name: Users
+  - name: Appointments
 paths:
   /api/health:
     get:
@@ -276,6 +277,57 @@ paths:
         '200': { description: Account status updated }
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /api/appointments:
+    get:
+      tags: [Appointments]
+      security: [{ bearerAuth: [] }]
+      summary: List appointments (patients see own; doctors and assistants see all)
+      responses:
+        '200': { description: List of appointments and Google Calendar integration status }
+    post:
+      tags: [Appointments]
+      security: [{ bearerAuth: [] }]
+      summary: Book an optical appointment and sync with Google Calendar API
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [serviceType, appointmentDate, appointmentTime]
+              properties:
+                serviceType: { type: string }
+                appointmentDate: { type: string, format: date }
+                appointmentTime: { type: string, example: '09:00' }
+                notes: { type: string }
+      responses:
+        '201': { description: Appointment created and synced with Google Calendar }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { description: Time slot already booked }
+  /api/appointments/google-status:
+    get:
+      tags: [Appointments]
+      security: [{ bearerAuth: [] }]
+      summary: Check Google Calendar v3 API connection status and upcoming remote events
+      responses:
+        '200': { description: Google Calendar integration status }
+  /api/appointments/{appointmentID}/status:
+    patch:
+      tags: [Appointments]
+      security: [{ bearerAuth: [] }]
+      summary: Update appointment status and sync update to Google Calendar
+      parameters: [{ $ref: '#/components/parameters/appointmentID' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [pending, confirmed, completed, cancelled] }
+      responses:
+        '200': { description: Appointment status updated }
 components:
   securitySchemes:
     bearerAuth:
@@ -290,6 +342,11 @@ components:
       schema: { type: integer }
     userID:
       name: userID
+      in: path
+      required: true
+      schema: { type: integer }
+    appointmentID:
+      name: appointmentID
       in: path
       required: true
       schema: { type: integer }
