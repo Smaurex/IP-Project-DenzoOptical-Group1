@@ -13,6 +13,9 @@ async function sendContactMessage(req, res, next) {
   if (!/^\S+@\S+\.\S+$/.test(email)) {
     return res.status(400).json({ error: 'A valid email address is required' });
   }
+  if (name.length > 100 || email.length > 254 || message.length > 5000) {
+    return res.status(400).json({ error: 'Contact form fields are too long' });
+  }
 
   const { RESEND_API_KEY, RESEND_FROM_EMAIL, CONTACT_EMAIL } = process.env;
   if (!RESEND_API_KEY || !RESEND_FROM_EMAIL || !CONTACT_EMAIL) {
