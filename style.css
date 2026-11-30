@@ -2254,4 +2254,147 @@ span.error {
   font-style: italic;
 }
 
+/* Appointments & Google Calendar Integration */
+.appointments-page-container {
+  width: 95%;
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.gcal-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  background-color: #eef6ff;
+  color: #1a73e8;
+  border: 1px solid #c2dbff;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.appointments-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.appointment-form-card {
+  flex: 1 1 310px;
+  max-width: 380px;
+  background-color: #fdf9fb;
+  border: 2px solid #AC1754;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.appointment-form-card h3 {
+  color: #AC1754;
+  margin-bottom: 1rem;
+}
+
+.appointment-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.appointment-booking-form select,
+.appointment-booking-form input,
+.appointment-booking-form textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: #fff;
+}
+
+.appointments-list-card {
+  flex: 2 1 560px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.appointments-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.appointments-list-header h3 {
+  color: #333;
+}
+
+.appointment-badge-pending {
+  background-color: #fff4e5;
+  color: #b25e09;
+}
+
+.appointment-badge-confirmed {
+  background-color: #e6f9ed;
+  color: #1b7f3b;
+}
+
+.appointment-badge-completed {
+  background-color: #e6f2ff;
+  color: #0056b3;
+}
+
+.appointment-badge-cancelled {
+  background-color: #fde8e8;
+  color: #c0392b;
+}
+
+.btn-gcal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  background-color: #1a73e8;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.btn-gcal-link:hover {
+  background-color: #1557b0;
+  color: #ffffff;
+}
+
+.gcal-synced-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .appointment-form-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
 
