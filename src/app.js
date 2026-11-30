@@ -8,6 +8,7 @@ const itemRoutes = require('./routes/itemRoutes');
 const contentRoutes = require('./routes/contentRoutes');
 const profileRoutes = require('./routes/profileRoutes');
 const userRoutes = require('./routes/userRoutes');
+const appointmentRoutes = require('./routes/appointmentRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -35,6 +36,7 @@ app.use('/api/items', itemRoutes);
 app.use('/api', contentRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/appointments', appointmentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

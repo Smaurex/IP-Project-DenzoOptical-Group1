@@ -208,6 +208,183 @@ function bindAccountFilters() {
   document.querySelector('#account-status-filter')?.addEventListener('change', renderAccountsList);
 }
 
+let cachedAppointments = [];
+
+function formatTimeSlotLabel(slot) {
+  const labels = {
+    '09:00': '09:00 AM',
+    '10:00': '10:00 AM',
+    '11:00': '11:00 AM',
+    '13:00': '01:00 PM',
+    '14:00': '02:00 PM',
+    '15:00': '03:00 PM',
+    '16:00': '04:00 PM',
+  };
+  return labels[slot] || slot;
+}
+
+function appointmentRow(app, userRole) {
+  const isStaff = ['doctor', 'assistant'].includes(userRole);
+  const status = ['pending', 'confirmed', 'completed', 'cancelled'].includes(app.status) ? app.status : 'pending';
+  const gcalLink = app.googleEventLink || '#';
+  const gcalSyncedBadge = app.googleEventId
+    ? '<span class="gcal-synced-tag" title="Synced directly via Google Calendar API"><i class="fa-solid fa-check"></i> API Synced</span>'
+    : '';
+
+  let actionControls = '';
+  if (isStaff) {
+    actionControls = `
+      <form class="account-role-form" data-appointment-status-form>
+        <select name="status" aria-label="Change appointment status">
+          <option value="pending" ${status === 'pending' ? 'selected' : ''}>Pending</option>
+          <option value="confirmed" ${status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+          <option value="completed" ${status === 'completed' ? 'selected' : ''}>Completed</option>
+          <option value="cancelled" ${status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+        </select>
+        <button type="submit" class="btn-role-save">Update</button>
+      </form>
+    `;
+  } else if (status !== 'cancelled' && status !== 'completed') {
+    actionControls = `
+      <button type="button" class="btn-status-toggle btn-status-deactivate" data-cancel-appointment>
+        Cancel
+      </button>
+    `;
+  }
+
+  return `<tr data-appointment-id="${app.appointmentID}" class="${status === 'cancelled' ? 'account-row-deactivated' : ''}">
+    <td>
+      <div class="account-username">${escapeHtml(app.appointmentDate)}</div>
+      <div class="account-id">${escapeHtml(formatTimeSlotLabel(app.appointmentTime))}</div>
+    </td>
+    <td>
+      <div class="account-username">${escapeHtml(app.patientName)}</div>
+      <div class="account-id">${escapeHtml(app.patientEmail)}</div>
+    </td>
+    <td>
+      <div class="account-username">${escapeHtml(app.serviceType)}</div>
+      ${app.notes ? `<div class="account-id">${escapeHtml(app.notes)}</div>` : ''}
+    </td>
+    <td>
+      <span class="status-badge appointment-badge-${status}">${escapeHtml(status)}</span>
+      ${gcalSyncedBadge}
+    </td>
+    <td>
+      <div class="account-actions">
+        <a class="btn-gcal-link" href="${escapeHtml(gcalLink)}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-google"></i> ${app.googleEventId ? 'Open in Google Calendar' : 'Add to Google Calendar'}
+        </a>
+        ${actionControls}
+      </div>
+    </td>
+  </tr>`;
+}
+
+function renderAppointmentsList() {
+  const tbody = document.querySelector('[data-appointments-list]');
+  if (!tbody) return;
+
+  const statusFilter = document.querySelector('#appointment-status-filter')?.value || 'all';
+  const filtered = cachedAppointments.filter((app) => statusFilter === 'all' || app.status === statusFilter);
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="centerText">No appointments found.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((app) => appointmentRow(app, currentLoggedUser?.role)).join('');
+  bindAppointmentRowActions(tbody);
+}
+
+function bindAppointmentRowActions(tbody) {
+  tbody.querySelectorAll('[data-appointment-status-form]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const appointmentID = form.closest('[data-appointment-id]').dataset.appointmentId;
+      const status = form.elements.status.value;
+      try {
+        const res = await apiRequest(`/appointments/${appointmentID}/status`, { method: 'PATCH', body: { status } });
+        setPageSuccess(res.message || `Appointment #${appointmentID} updated to ${status}.`);
+        await loadAppointments();
+      } catch (error) {
+        setPageError(error);
+      }
+    });
+  });
+
+  tbody.querySelectorAll('[data-cancel-appointment]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const appointmentID = button.closest('[data-appointment-id]').dataset.appointmentId;
+      try {
+        await apiRequest(`/appointments/${appointmentID}/status`, { method: 'PATCH', body: { status: 'cancelled' } });
+        setPageSuccess(`Appointment #${appointmentID} cancelled.`);
+        await loadAppointments();
+      } catch (error) {
+        setPageError(error);
+      }
+    });
+  });
+}
+
+async function loadAppointments() {
+  const tbody = document.querySelector('[data-appointments-list]');
+  if (!tbody) return;
+  try {
+    const data = await apiRequest('/appointments');
+    cachedAppointments = data.appointments || [];
+
+    const pill = document.querySelector('[data-gcal-status]');
+    if (pill && data.googleCalendar) {
+      pill.title = data.googleCalendar.message;
+      pill.innerHTML = `<i class="fa-brands fa-google"></i> <span>${escapeHtml(
+        data.googleCalendar.configured
+          ? 'Google Calendar API v3 Connected'
+          : 'Google Calendar Event Sync Ready',
+      )}</span>`;
+    }
+
+    const heading = document.querySelector('[data-appointments-heading]');
+    if (heading && currentLoggedUser) {
+      heading.textContent = ['doctor', 'assistant'].includes(currentLoggedUser.role)
+        ? 'All Clinic Appointments (Doctor / Assistant View)'
+        : 'My Scheduled Appointments';
+    }
+
+    renderAppointmentsList();
+  } catch (error) {
+    setPageError(error);
+  }
+}
+
+function bindAppointmentsPage() {
+  const dateInput = document.querySelector('#appointmentDate');
+  if (dateInput) {
+    const today = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const minDate = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+    dateInput.min = minDate;
+    if (!dateInput.value) dateInput.value = minDate;
+  }
+
+  document.querySelector('#appointment-status-filter')?.addEventListener('change', renderAppointmentsList);
+
+  const form = document.querySelector('#book-appointment-form');
+  if (form) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const body = Object.fromEntries(new FormData(form));
+      try {
+        const result = await apiRequest('/appointments', { method: 'POST', body });
+        setPageSuccess(result.message || 'Appointment booked!');
+        form.elements.notes.value = '';
+        await loadAppointments();
+      } catch (error) {
+        setPageError(error);
+      }
+    });
+  }
+}
+
 async function bindPage() {
   currentLoggedUser = await loadShell();
   const page = document.body.dataset.page;
@@ -215,6 +392,7 @@ async function bindPage() {
   if (['home', 'patient'].includes(page)) { loadItems(false); loadAnnouncements(); }
   if (['doctor', 'assistant'].includes(page)) { loadItems(true); loadAnnouncements(); }
   if (page === 'doctor-accounts') { bindAccountFilters(); loadAccounts(); }
+  if (page === 'appointments') { bindAppointmentsPage(); loadAppointments(); }
   if (page === 'about') loadAbout(true);
   if (page === 'about-editor') { loadAbout(false); bindDoctorAbout(); }
   if (page === 'profile') { loadProfile(); bindProfileImage(); }

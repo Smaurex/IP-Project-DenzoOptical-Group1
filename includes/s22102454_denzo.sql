@@ -85,6 +85,26 @@ CREATE TABLE `credential` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `appointments`
+--
+
+CREATE TABLE `appointments` (
+  `appointmentID` int(11) NOT NULL AUTO_INCREMENT,
+  `userID` int(11) NOT NULL,
+  `serviceType` varchar(100) NOT NULL,
+  `appointmentDate` date NOT NULL,
+  `appointmentTime` varchar(20) NOT NULL,
+  `notes` text DEFAULT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'pending',
+  `googleEventId` varchar(255) DEFAULT NULL,
+  `googleEventLink` varchar(500) DEFAULT NULL,
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`appointmentID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `item`
 --
 
