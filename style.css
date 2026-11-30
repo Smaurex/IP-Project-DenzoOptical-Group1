@@ -1560,6 +1560,13 @@ span.error {
   font: inherit;
 }
 
+.contact-form input[name="website"] {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
 .contact-form button {
   align-self: center;
   padding: 0.75rem 1.2rem;
