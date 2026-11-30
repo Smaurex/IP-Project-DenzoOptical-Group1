@@ -2436,6 +2436,19 @@ span.error {
   font-weight: 700;
 }
 
+.item-img-form-doctor button,
+.announcement-form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #AC1754;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.item-img-form-doctor button:hover,
+.announcement-form button:hover { background-color: #911446; }
+
 @media (max-width: 900px) {
   .appointment-form-card {
     max-width: 100%;

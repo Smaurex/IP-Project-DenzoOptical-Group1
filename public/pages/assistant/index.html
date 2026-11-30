@@ -20,12 +20,9 @@
         <div class="admin-panel-container-assistant">
           <form class="item-img-form-assistant" data-add-item>
             <h3>Add Item</h3>
-            <input
-              type="file"
-              name="item-image"
-              accept=".jpg,.jpeg,.png,.gif"
-              required
-            /><input
+            <label>Choose image
+              <input type="file" name="item-image" accept=".jpg,.jpeg,.png,.gif" required />
+            </label><input
               id="item-quantity-assistant"
               type="number"
               name="quantity"
@@ -41,6 +38,7 @@
         </div>
         <p data-api-error class="error"></p>
       </section>
+      
     </main>
     <script src="/js/api.js"></script>
     <script src="/js/site.js"></script>
