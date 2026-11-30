@@ -61,6 +61,22 @@ function bindAuthForms() {
   if (signup) signup.addEventListener('submit', async (event) => { event.preventDefault(); try { const data = Object.fromEntries(new FormData(signup)); await apiRequest('/auth/register', { method: 'POST', body: data }); window.location.href = '/pages/register/log_in.html'; } catch (error) { showError(signup.querySelector('.error'), error); } });
 }
 
+function bindContactForm() {
+  const form = document.querySelector('#contact-form');
+  if (!form) return;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      await apiRequest('/contact', { method: 'POST', body: data });
+      form.reset();
+      setPageSuccess('Your message has been sent.');
+    } catch (error) {
+      setPageError(error);
+    }
+  });
+}
+
 async function loadAbout(view = true) {
   try { const { about } = await apiRequest('/about'); if (!about) return; if (view) { for (const [key, value] of Object.entries(about)) document.querySelectorAll(`[data-about="${key}"]`).forEach((element) => { if (element.tagName === 'IMG') element.src = `/uploads/${encodeURIComponent(value)}`; else element.textContent = value || ''; }); } else { for (const key of ['doctorName', 'mobile', 'telephone', 'address', 'credentials']) { const input = document.querySelector(`[name="${key}"]`); if (input) input.value = about[key] || ''; } } } catch (error) { setPageError(error); }
 }
@@ -394,6 +410,7 @@ async function bindPage() {
   if (page === 'doctor-accounts') { bindAccountFilters(); loadAccounts(); }
   if (page === 'appointments') { bindAppointmentsPage(); loadAppointments(); }
   if (page === 'about') loadAbout(true);
+  bindContactForm();
   if (page === 'about-editor') { loadAbout(false); bindDoctorAbout(); }
   if (page === 'profile') { loadProfile(); bindProfileImage(); }
   if (page === 'change-item') document.querySelector('#item-edit-img-form')?.addEventListener('submit', async (event) => { event.preventDefault(); const body = new FormData(); body.append('image', event.currentTarget.querySelector('input[type=file]').files[0]); try { await apiRequest(`/items/${new URLSearchParams(window.location.search).get('id')}/image`, { method: 'PATCH', body }); window.location.href = '/pages/doctor/index.html'; } catch (error) { setPageError(error); } });

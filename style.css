@@ -1531,6 +1531,52 @@ span.error {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
 }
 
+.contact-section {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-section h2 {
+  color: #ac1754;
+  text-align: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.contact-form input[name="website"] {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.contact-form button {
+  align-self: center;
+  padding: 0.75rem 1.2rem;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #e53889;
+  cursor: pointer;
+}
+
 .doctor-img-patient {
   display: flex;
   justify-content: center;
