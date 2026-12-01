@@ -23,7 +23,7 @@
               name="image"
               accept=".jpg,.jpeg,.png,.gif"
               required
-            /><button
+            /><span data-file-name class="file-name" aria-live="polite"></span><button
               type="button"
               onclick="window.location.href = '/pages/profile/index.html'"
             >
@@ -32,6 +32,7 @@
             ><button type="reset">Clear</button>
           </form>
           <p data-api-error class="error"></p>
+          <p data-api-success class="success" role="status"></p>
         </div>
       </section>
     </main>

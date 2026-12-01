@@ -25,7 +25,7 @@
               name="image"
               accept=".jpg,.jpeg,.png,.gif"
               required
-            /><input
+            /><span data-file-name class="file-name" aria-live="polite"></span><input
               id="item-quantity-doctor"
               type="number"
               name="quantity"
@@ -34,6 +34,7 @@
               required
             /><button type="submit">Add item</button>
           </form>
+          <p data-api-success class="success" role="status"></p>
           <form class="announcement-form" data-announcement-form>
             <textarea
               id="msgTextArea"
@@ -45,7 +46,7 @@
           </form>
           <div class="flex-container-announcement">
             <div>Announcement</div>
-            <div data-announcements></div>
+            <div data-announcements id="displayAnnouncements"></div>
           </div>
         </div>
         <p data-api-error class="error"></p>

@@ -20,12 +20,10 @@
         <div class="admin-panel-container-assistant">
           <form class="item-img-form-assistant" data-add-item>
             <h3>Add Item</h3>
-            <input
-              type="file"
-              name="image"
-              accept=".jpg,.jpeg,.png,.gif"
-              required
-            /><input
+            <label>Choose image
+              <input type="file" name="image" accept=".jpg,.jpeg,.png,.gif" required />
+              <span data-file-name class="file-name" aria-live="polite"></span>
+            </label><input
               id="item-quantity-assistant"
               type="number"
               name="quantity"
@@ -34,13 +32,15 @@
               required
             /><button type="submit">Add item</button>
           </form>
+          <p data-api-success class="success" role="status"></p>
           <div class="flex-container-announcement">
             <div>Announcement</div>
-            <div data-announcements></div>
+            <div data-announcements id="displayAnnouncements"></div>
           </div>
         </div>
         <p data-api-error class="error"></p>
       </section>
+      
     </main>
     <script src="/js/api.js"></script>
     <script src="/js/site.js"></script>

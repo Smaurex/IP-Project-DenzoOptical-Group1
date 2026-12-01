@@ -232,6 +232,19 @@ a.link:hover {
   font-size: 0.9rem;
   margin-top: 0.2rem;
 }
+
+.success {
+  color: #1e7e34;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.file-name {
+  display: block;
+  margin-top: 0.35rem;
+  color: #555;
+  font-size: 0.85rem;
+}
 .error-container{
   display: flex;
 }
@@ -730,9 +743,11 @@ footer {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   gap: 20px;
 }
-.admin-panel-container-assistant .flex-container-announcement{
-  height: 350px;
-  width: 30vw;
+.admin-panel-container .flex-container-announcement {
+  width: 90%;
+  height: 260px;
+  flex-shrink: 0;
+  padding: 0;
 }
 @media (max-width:  768px){
   .admin-panel-container-assistant .flex-container-announcement{
@@ -747,7 +762,7 @@ footer {
   align-items: center;
   width: 50%;
   max-width: 900px;
-  height: 635px;
+  min-height: 635px;
   padding: 20px 0 20px 0;
   gap: 20px;
   background-color: #fff;
@@ -1476,7 +1491,7 @@ span.error {
   line-height: 1.4;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   word-wrap: break-word;
-  text-align: justify;
+  text-align: left;
 }
 
 @media screen and (max-width: 768px) {
@@ -1588,7 +1603,7 @@ span.error {
   background-color: #fff;
 }
 
-#about-doctor-img {
+.doctor-img-patient img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1666,19 +1681,14 @@ span.error {
   color: #333;
 }
 
-#about-header-img {
+.about-row-top img {
   width: 100%;
   height: 400px;
   object-fit: cover;
   display: block;
   border-bottom: 4px solid #e53889;
 }
-#about-doctor-img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  border-radius: 10px;
-}
+
 .CredTitle{
   display:flex; 
   width:90%; 
@@ -1731,7 +1741,7 @@ span.error {
     width: 60%;
   }
 
-  #about-header-img {
+  .about-row-top img {
     height: 250px;
   }
 
@@ -1960,7 +1970,8 @@ span.error {
   box-sizing: border-box;
 }
 .item-img-2 input[type="file"] {
-  display: none;
+  font-size: 0.9rem;
+  max-width: 100%;
 }
 
 
@@ -2434,6 +2445,19 @@ span.error {
   font-size: 0.72rem;
   font-weight: 700;
 }
+
+.item-img-form-doctor button,
+.announcement-form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #AC1754;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.item-img-form-doctor button:hover,
+.announcement-form button:hover { background-color: #911446; }
 
 @media (max-width: 900px) {
   .appointment-form-card {
