@@ -23,7 +23,7 @@
                   name="image"
                   accept=".jpg,.jpeg,.png,.gif"
                   required
-                /><button class="aboutBtn" type="submit">Update Images</button>
+                /><span data-file-name class="file-name" aria-live="polite"></span><button class="aboutBtn" type="submit">Update Images</button>
               </form>
             </div>
             <div class="doctor-img-about-patient">
@@ -34,7 +34,7 @@
                   name="image"
                   accept=".jpg,.jpeg,.png,.gif"
                   required
-                /><button class="aboutBtn" type="submit">Update Images</button>
+                /><span data-file-name class="file-name" aria-live="polite"></span><button class="aboutBtn" type="submit">Update Images</button>
               </form>
             </div>
           </div>
@@ -86,6 +86,7 @@
           </form>
         </div>
         <p data-api-error class="error"></p>
+        <p data-api-success class="success" role="status"></p>
       </section>
     </main>
     <script src="/js/api.js"></script>
