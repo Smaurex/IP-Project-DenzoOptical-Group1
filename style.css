@@ -732,7 +732,7 @@ footer {
 }
 .admin-panel-container .flex-container-announcement {
   width: 90%;
-  height: 220px;
+  height: 260px;
   flex-shrink: 0;
   padding: 0;
 }
@@ -749,7 +749,7 @@ footer {
   align-items: center;
   width: 50%;
   max-width: 900px;
-  height: 635px;
+  min-height: 635px;
   padding: 20px 0 20px 0;
   gap: 20px;
   background-color: #fff;
