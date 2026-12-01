@@ -22,6 +22,7 @@
             <h3>Add Item</h3>
             <label>Choose image
               <input type="file" name="item-image" accept=".jpg,.jpeg,.png,.gif" required />
+              <span data-file-name class="file-name" aria-live="polite"></span>
             </label><input
               id="item-quantity-assistant"
               type="number"
@@ -31,6 +32,7 @@
               required
             /><button type="submit">Add item</button>
           </form>
+          <p data-api-success class="success" role="status"></p>
           <div class="flex-container-announcement">
             <div>Announcement</div>
             <div data-announcements></div>

@@ -232,6 +232,19 @@ a.link:hover {
   font-size: 0.9rem;
   margin-top: 0.2rem;
 }
+
+.success {
+  color: #1e7e34;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.file-name {
+  display: block;
+  margin-top: 0.35rem;
+  color: #555;
+  font-size: 0.85rem;
+}
 .error-container{
   display: flex;
 }

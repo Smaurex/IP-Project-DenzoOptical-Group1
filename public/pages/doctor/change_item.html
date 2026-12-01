@@ -23,10 +23,11 @@
               name="image"
               accept=".jpg,.jpeg,.png,.gif"
               required
-            /><button type="button" onclick="history.back()">
+            /><span data-file-name class="file-name" aria-live="polite"></span><button type="button" onclick="history.back()">
               <i class="fas fa-arrow-left"></i> Back</button
             ><button type="submit">Update Image</button>
           </form>
+          <p data-api-success class="success" role="status"></p>
           <p data-api-error class="error"></p>
         </div>
       </section>
